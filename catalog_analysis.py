@@ -86,7 +86,23 @@ def count_long_movies(movies, threshold=120):
             num_long_movies += 1
     return num_long_movies
 
+# этап 4
+def normalize_title(title):
+    words = title.split()
+    final_words = []
+    for word in words:
+        final_words.append(word[0].upper() + word[1:])
+    final_title = ' '.join(final_words)
+    return final_title
 
-print(count_long_movies(movies))
-print(decade_label(2019))
-print(rating_tier(6.4))
+def make_slug(title):
+    title_low = title.lower()
+    slug = title_low.replace(' ', '-')
+    slug = title_low.replace(' ', '-')
+    return slug
+
+def format_report_line(movie):
+    length_in_h = duration_in_hours(movie['duration_min'])
+    normalysed_title = normalize_title(movie['title'])
+    genres = ', '.join(sorted(movie['genres']))
+    return f'"{normalysed_title}" ({movie['year']}) — {movie['rating']}/10, {length_in_h}, жанры: {genres}' # noqa: E501
