@@ -156,3 +156,15 @@ def common_actors(movie1, movie2):
 def genres_only_in_one(movies_a, movies_b):
     """возвращает жанры, которые есть в movies_a, но нет в movies_b"""
     return all_genres(movies_a) - all_genres(movies_b)
+
+def iter_high_rated(movies, min_rating=8.0):
+    """Лениво отдаёт фильмы с рейтингом не ниже min_rating."""
+    for m in movies:
+        if m['rating'] >= min_rating:
+            yield m
+
+for movie in iter_high_rated(movies):
+    print(format_report_line(movie))
+
+total_minutes = sum(m['duration_min'] for m in movies if m['rating'] > 7)
+print(total_minutes)
