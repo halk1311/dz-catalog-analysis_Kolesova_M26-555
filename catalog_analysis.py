@@ -44,3 +44,22 @@ def duration_in_hours(minutes):
     hour = minutes // 60
     minute = minutes % 60
     return f"{hour}ч {minute}м"
+
+def rating_tier(rating):
+    """по оценке возвращает категорию"""
+    if rating >= 7:
+        rating_category = "шедевр" if rating > 9 else "хорошо"
+    elif rating >= 5:
+        rating_category = "средне"
+    else:
+        rating_category = "слабо"
+    return rating_category
+
+def decade_label(year):
+    match year:
+        case _ if year > 2020:
+            return "новые"
+        case _ if 2015 <= year <= 2020:
+            return "недавние"
+        case _:
+            return "старые"
