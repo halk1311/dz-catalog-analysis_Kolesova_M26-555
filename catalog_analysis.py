@@ -118,3 +118,24 @@ def top_n_by_rating(movies, n=3):
     top_rating = sorted(movies, key=lambda m: m['rating'], reverse=True)
     top_rating_titles_rating = [(m['title'], m['rating']) for m in top_rating]
     return top_rating_titles_rating[:n]
+
+def count_by_genre(movies):
+    """возвращаюет словарь {жанр: количество фильмов}"""
+    counts = {}
+    for m in movies:
+        for genre in m['genres']:
+            counts[genre] = counts.get(genre, 0) + 1
+    return counts
+
+def actor_filmography(movies):
+    """возвращает словарь {актёр: [названия фильмов]}."""
+    filmography = {}
+    for m in movies:
+        for actor in m['actors']:
+            titles = filmography.get(actor, [])
+            titles.append(m['title'])
+            filmography[actor] = titles
+    return filmography
+
+avg = average_rating(movies)
+above_average = {m['title']: m['rating'] for m in movies if m['rating'] > avg}
