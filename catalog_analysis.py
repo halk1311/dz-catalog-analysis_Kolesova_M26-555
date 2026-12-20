@@ -139,3 +139,20 @@ def actor_filmography(movies):
 
 avg = average_rating(movies)
 above_average = {m['title']: m['rating'] for m in movies if m['rating'] > avg}
+
+# этап 7
+
+def all_genres(movies):
+    """возвращает множество всех уникальных жанров"""
+    genres = set()
+    for m in movies:
+        genres |= set(m['genres'])
+    return genres
+
+def common_actors(movie1, movie2):
+    """возвращает множество актеров, снимавшихся в обоих фильмах"""
+    return set(movie1['actors']) & set(movie2['actors'])
+
+def genres_only_in_one(movies_a, movies_b):
+    """возвращает жанры, которые есть в movies_a, но нет в movies_b"""
+    return all_genres(movies_a) - all_genres(movies_b)
