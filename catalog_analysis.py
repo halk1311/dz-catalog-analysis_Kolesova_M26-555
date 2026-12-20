@@ -64,20 +64,20 @@ def decade_label(year):
         case _:
             return "старые"
 
-for m in movies:
-    if 'comedy' in m['genres']:
-        continue
-    print(m['title'])
+# for m in movies:
+#     if 'comedy' in m['genres']:
+#         continue
+#     print(m['title'])
 
-i = 0
-while i < len(movies):
-    if movies[i]['rating'] > 9.0:
-        print(movies[i]['title'])
-        break
-    else:
-        i += 1
-else:
-    print("Шедевров не найдено")
+# i = 0
+# while i < len(movies):
+#     if movies[i]['rating'] > 9.0:
+#         print(movies[i]['title'])
+#         break
+#     else:
+#         i += 1
+# else:
+#     print("Шедевров не найдено")
 
 def count_long_movies(movies, threshold=120):
     num_long_movies = 0
@@ -137,8 +137,8 @@ def actor_filmography(movies):
             filmography[actor] = titles
     return filmography
 
-avg = average_rating(movies)
-above_average = {m['title']: m['rating'] for m in movies if m['rating'] > avg}
+# avg = average_rating(movies)
+# above_average = {m['title']: m['rating'] for m in movies if m['rating'] > avg}
 
 # этап 7
 
@@ -163,11 +163,11 @@ def iter_high_rated(movies, min_rating=8.0):
         if m['rating'] >= min_rating:
             yield m
 
-for movie in iter_high_rated(movies):
-    print(format_report_line(movie))
+# for movie in iter_high_rated(movies):
+#     print(format_report_line(movie))
 
-total_minutes = sum(m['duration_min'] for m in movies if m['rating'] > 7)
-print(total_minutes)
+# total_minutes = sum(m['duration_min'] for m in movies if m['rating'] > 7)
+# print(total_minutes)
 
 def build_report(movies):
     """объединяет результаты всех предыдущих этапов в единый консольный отчет:
@@ -203,4 +203,5 @@ def build_report(movies):
 Все жанры каталога: {all_genres_formatted}"""
     return final_report
 
-print(build_report(movies))
+if __name__ == "__main__":
+    print(build_report(movies))
