@@ -106,3 +106,15 @@ def format_report_line(movie):
     normalysed_title = normalize_title(movie['title'])
     genres = ', '.join(sorted(movie['genres']))
     return f'"{normalysed_title}" ({movie['year']}) — {movie['rating']}/10, {length_in_h}, жанры: {genres}' # noqa: E501
+
+def titles_sorted_by_rating(movies):
+    """возвращает список названий фильмов, отсортированных по убыванию рейтинга"""
+    top_rating = sorted(movies, key=lambda m: m['rating'], reverse=True)
+    top_rating_titles = [m['title'] for m in top_rating]
+    return top_rating_titles
+
+def top_n_by_rating(movies, n=3):
+    """возвращаюет список из n кортежей (title, rating) — топ по рейтингу."""
+    top_rating = sorted(movies, key=lambda m: m['rating'], reverse=True)
+    top_rating_titles_rating = [(m['title'], m['rating']) for m in top_rating]
+    return top_rating_titles_rating[:n]
