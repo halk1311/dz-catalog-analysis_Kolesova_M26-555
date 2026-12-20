@@ -30,9 +30,9 @@ def average_rating(movies):
     return average_score
 
 def catalog_age_stats(movies, current_year=2026):
-    """возвращает кортеж"""
-    """(самый старый фильм в годах, самый новый фильм в годах, среднее),"""
-    """, где среднее округлено вверх до целого с помощью math.ceil."""
+    """возвращает кортеж
+    (самый старый фильм в годах, самый новый фильм в годах, среднее),
+    где среднее округлено вверх до целого с помощью math.ceil."""
     all_ages = [current_year - movie["year"] for movie in movies]
     youngest_movie = min(all_ages)
     oldest_movie = max(all_ages)
@@ -168,3 +168,39 @@ for movie in iter_high_rated(movies):
 
 total_minutes = sum(m['duration_min'] for m in movies if m['rating'] > 7)
 print(total_minutes)
+
+def build_report(movies):
+    """объединяет результаты всех предыдущих этапов в единый консольный отчет:
+    общую статистику, топ-3 фильма, количество фильмов по каждому жанру и
+    полный список уникальных жанров каталога."""
+    average_movie_age = catalog_age_stats(movies)[2]
+
+    top_movies = top_n_by_rating(movies, n=3)
+    top_movies_info_list = []
+    for title, _ in top_movies:
+        for movie in movies:
+            if title == movie['title']:
+                top_movies_info_list.append(format_report_line(movie))
+    top_movies_info = '\n'.join(top_movies_info_list)
+
+    all_genres_num_dict = count_by_genre(movies)
+    all_genres_num = all_genres_num_dict.items()
+    all_genres_num_sorted = sorted(all_genres_num, key=lambda item: item[1], reverse=True) # noqa: E501
+    all_genres_num_sorted_formatted = '\n'.join(f'{genre}: {count}' for genre, count in all_genres_num_sorted) # noqa: E501
+
+    all_genres_formatted = ', '.join(list(all_genres(movies)))
+
+    final_report = f"""ОТЧЕТ ПО КАТАЛОГУ
+Средний рейтинг: {average_rating(movies)}
+Средний возраст фильмов: {average_movie_age}
+
+Топ-3 фильма:
+{top_movies_info}
+
+Фильмов по жанрам:
+{all_genres_num_sorted_formatted}
+
+Все жанры каталога: {all_genres_formatted}"""
+    return final_report
+
+print(build_report(movies))
