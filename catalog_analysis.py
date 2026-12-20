@@ -63,3 +63,30 @@ def decade_label(year):
             return "недавние"
         case _:
             return "старые"
+
+for m in movies:
+    if 'comedy' in m['genres']:
+        continue
+    print(m['title'])
+
+i = 0
+while i < len(movies):
+    if movies[i]['rating'] > 9.0:
+        print(movies[i]['title'])
+        break
+    else:
+        i += 1
+else:
+    print("Шедевров не найдено")
+
+def count_long_movies(movies, threshold=120):
+    num_long_movies = 0
+    for m in movies:
+        if m['duration_min'] > threshold:
+            num_long_movies += 1
+    return num_long_movies
+
+
+print(count_long_movies(movies))
+print(decade_label(2019))
+print(rating_tier(6.4))
